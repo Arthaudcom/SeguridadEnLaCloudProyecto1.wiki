@@ -4,7 +4,7 @@ Bienvenido a la documentación del proyecto desplegado en GCP.
 
 ## 📌 Secciones:
 - 📐 [Arquitectura](Arquitectura)
-- ⚙️ [Infraestructura](Configuración de la Infraestructura en GCP)
+- ⚙️ [Infraestructura]( Configuración de la Infraestructura en GCP)
 - 🔗 [API](Documentacion/API)
 - 🗄️ [Esquema de Base de Datos](Documentacion/BaseDeDatos)
 - 🎨 [Decisiones de Diseño](Documentacion/Disenio)
