@@ -17,6 +17,19 @@ gcloud compute instances create backend-instance \
 ```
 ### 🔹 **2. Configurar PostgreSQL en Cloud SQL**
 
+Para la base de datos del proyecto, se utilizó Cloud SQL con PostgreSQL como el motor de base de datos. La configuración se realizó en los siguientes pasos:
+
+2.1. Creación de la instancia de Cloud SQL
+- Ingresar a la Consola de Google Cloud.
+- Navegar a SQL en el menú lateral.
+
+Posteriormente, se crea la instancia, seleccionando PostgreSQL como el motor de base de datos. Luego se configuraron los siguientes parámetros:
+ID de la instancia: blog-db.
+Se estableció la contraseña.
+Región y zona: Se seleccionó la región más cercana para optimizar la latencia.
+Configuración de máquina: Se eligió una máquina con 4 CPU virtuales y 16GB.
+Almacenamiento: Se configuró con 10 GB de SSD.
+
 ### 🔹 **3. Configurar Docker Compose para Desplegar la Aplicación**
 
 ### 🔹 **4. Configurar reglas de firewall**
