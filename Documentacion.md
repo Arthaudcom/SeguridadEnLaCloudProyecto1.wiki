@@ -20,3 +20,24 @@ gcloud compute instances create backend-instance \
 ### 🔹 **3. Configurar Docker Compose para Desplegar la Aplicación**
 
 ### 🔹 **4. Configurar reglas de firewall**
+
+# 🔗 Documentación de la API
+
+## 🚀 **Descripción**
+Esta API proporciona los servicios para gestionar usuarios, publicaciones, etiquetas y calificaciones.
+
+## 📑 **Endpoints Principales**
+### 🔹 Autenticación
+- **`POST /users/register`** → Registrar un usuario
+- **`POST /users/login`** → Iniciar sesión
+
+### 🔹 Gestión de Publicaciones
+- **`POST /posts/`** → Crear una publicación
+- **`GET /posts/`** → Obtener todas las publicaciones
+
+### 🔹 Gestión de Etiquetas
+- **`POST /tags/`** → Crear una etiqueta
+- **`GET /tags/`** → Listar todas las etiquetas
+
+## 📖 **Documentación Interactiva**
+- **Swagger UI:** [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
