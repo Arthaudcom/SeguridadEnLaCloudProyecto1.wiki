@@ -61,3 +61,28 @@ Esta API proporciona los servicios para gestionar usuarios, publicaciones, etiqu
 | id       | INT    | ID de la publicación |
 | title    | TEXT   | Título de la publicación |
 | content  | TEXT   | Contenido del post |
+
+# 🎨 Decisiones de Diseño
+
+## 📌 **Arquitectura del Proyecto**
+- **Backend:** FastAPI por su rapidez y compatibilidad con OpenAPI.
+- **Frontend:** React con Nginx para servir contenido estático.
+- **Base de Datos:** PostgreSQL por su robustez en sistemas relacionales.
+
+## 🔹 **Decisiones de Diseño del Código**
+- Se usan **esquemas Pydantic** para validar los datos.
+- Se aplica **inyección de dependencias** en FastAPI.
+- Se usa **Docker Compose** para gestionar múltiples servicios.
+
+# 🔒 Decisiones de Seguridad
+
+## 🔹 **1. Autenticación y Autorización**
+- Uso de **JWT** para gestionar sesiones de usuarios.
+
+## 🔹 **2. Protección contra SQL Injection**
+- Uso de **SQLAlchemy ORM** en lugar de consultas directas.
+
+## 🔹 **3. Reglas de Firewall en GCP**
+```bash
+gcloud compute firewall-rules create allow-http \
+  --allow tcp:80 --target-tags=http-server
