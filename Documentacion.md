@@ -41,3 +41,23 @@ Esta API proporciona los servicios para gestionar usuarios, publicaciones, etiqu
 
 ## 📖 **Documentación Interactiva**
 - **Swagger UI:** [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+
+# 🗄️ Esquema de la Base de Datos
+
+## 📌 **Modelo Relacional**
+📌 *esquema de la base de datos (imagen o diagrama).*
+
+## 🔹 **Tablas Principales**
+### 🛠 **Usuarios (`users`)**
+| Campo      | Tipo        | Descripción                  |
+|------------|------------|------------------------------|
+| id         | INT        | Identificador único          |
+| username   | TEXT       | Nombre de usuario único      |
+| email      | TEXT       | Correo electrónico único     |
+
+### 📝 **Publicaciones (`posts`)**
+| Campo    | Tipo    | Descripción         |
+|----------|--------|---------------------|
+| id       | INT    | ID de la publicación |
+| title    | TEXT   | Título de la publicación |
+| content  | TEXT   | Contenido del post |
