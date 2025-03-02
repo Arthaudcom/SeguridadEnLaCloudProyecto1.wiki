@@ -58,7 +58,6 @@ Esta API proporciona los servicios para gestionar usuarios, publicaciones, etiqu
 # 🗄️ Esquema de la Base de Datos
 
 ## 📌 **Modelo Relacional**
-📌 *esquema de la base de datos (imagen o diagrama).*
 
 ## 🔹 **Tablas Principales**
 ### **Usuarios (`users`)**
