@@ -1,4 +1,4 @@
-#Configuración de la Infraestructura en GCP
+# Configuración de la Infraestructura en GCP
 
 ## ☁️ **Servicios Utilizados**
 - **Compute Engine:** Para desplegar el backend (FastAPI) y frontend (React).
