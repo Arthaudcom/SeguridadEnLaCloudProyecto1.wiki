@@ -11,6 +11,4 @@ El sistema está desplegado en **Google Cloud Platform (GCP)** con los siguiente
 - **Orquestación:** Docker Compose.
 
 ## 🏗️ Diagrama
-📌 *Adjunta aquí tu diagrama o enlace a Draw.io/Figma.*
-
 ![Diagrama de Arquitectura](https://link-a-tu-imagen.com)
