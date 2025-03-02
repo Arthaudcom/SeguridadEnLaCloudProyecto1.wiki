@@ -73,8 +73,8 @@ Esta API proporciona los servicios para gestionar usuarios, publicaciones, etiqu
 |----------|--------|---------------------|
 | id       | INT    | ID del rating |
 | score    | FLOAT   | Puntaje numerico |
-| id usuario  | INT   | ID del puntaje del usuario |
-| id post     | INT   | ID del post del puntaje |
+| user_id  | INT   | ID del puntaje del usuario |
+| post_id     | INT   | ID del post del puntaje |
 
 # 🎨 Decisiones de Diseño
 
