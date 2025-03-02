@@ -48,19 +48,33 @@ Esta API proporciona los servicios para gestionar usuarios, publicaciones, etiqu
 📌 *esquema de la base de datos (imagen o diagrama).*
 
 ## 🔹 **Tablas Principales**
-### 🛠 **Usuarios (`users`)**
+### **Usuarios (`users`)**
 | Campo      | Tipo        | Descripción                  |
 |------------|------------|------------------------------|
 | id         | INT        | Identificador único          |
-| username   | TEXT       | Nombre de usuario único      |
-| email      | TEXT       | Correo electrónico único     |
+| username   | STRING       | Nombre de usuario único      |
+| email      | STRING       | Correo electrónico único     |
 
-### 📝 **Publicaciones (`posts`)**
+### **Publicaciones (`posts`)**
 | Campo    | Tipo    | Descripción         |
 |----------|--------|---------------------|
 | id       | INT    | ID de la publicación |
-| title    | TEXT   | Título de la publicación |
-| content  | TEXT   | Contenido del post |
+| title    | STRING   | Título de la publicación |
+| content  | STRING   | Contenido del post |
+
+### **Tags (`tags`)**
+| Campo    | Tipo    | Descripción         |
+|----------|--------|---------------------|
+| id       | INT    | ID del tag |
+| name    | STRING   | Nombre del tag |
+
+### **Ratings (`ratings`)**
+| Campo    | Tipo    | Descripción         |
+|----------|--------|---------------------|
+| id       | INT    | ID del rating |
+| score    | FLOAT   | Puntaje numerico |
+| id usuario  | INT   | ID del puntaje del usuario |
+| id post     | INT   | ID del post del puntaje |
 
 # 🎨 Decisiones de Diseño
 
