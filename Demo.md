@@ -7,5 +7,5 @@
 ## 🛠 **Pruebas en el Video**
 - 🔹 Se muestra el registro e inicio de sesión de usuarios.
 - 🔹 Se crean y listan publicaciones.
-- 🔹 Se asignan etiquetas a publicaciones.
-- 🔹 Se prueba la API en Swagger UI.
+- 🔹 Se asignan etiquetas y calificaciones a publicaciones.
+- 🔹 Se eliminan las publicaciones.
