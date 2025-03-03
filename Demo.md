@@ -2,7 +2,7 @@
 
 📌 **Este video muestra el despliegue de la aplicación en GCP y la interacción con la API.**
 
-🎬 **[Ver Video](https://enlace-al-video.com)**
+🎬 **[Ver Video](https://youtu.be/Hom3S4jedsM)**
 
 ## 🛠 **Pruebas en el Video**
 - 🔹 Se muestra el registro e inicio de sesión de usuarios.
