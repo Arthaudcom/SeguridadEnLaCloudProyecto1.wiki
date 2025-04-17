@@ -13,3 +13,7 @@ Bienvenido a la documentación del proyecto desplegado en GCP.
 - 🔹 Base de Datos: **PostgreSQL**
 - 🔹 Infraestructura: **GCP (Google Cloud Platform)**
 - 🔹 Orquestación: **Docker + Docker Compose**
+
+# Entrega 2
+
+- ⚙️ [Documentación](https://github.com/Arthaudcom/SeguridadEnLaCloudProyecto1/wiki/%23-Entrega-2)
