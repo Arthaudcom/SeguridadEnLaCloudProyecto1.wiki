@@ -50,6 +50,28 @@ Para este segundo proyecto seguimos construyendo sobre lo que ya habíamos hecho
    Este hallazgo quedó documentado como parte de la priorización de vulnerabilidades para su remediación futura.  
    Además, el almacenamiento en Artifact Registry permite **versionado y trazabilidad completa** de las imágenes del proyecto.
 
+8. **Google Secret Manager e IAM**
+
+   Se utilizó **Secret Manager** para almacenar información sensible del proyecto, protegiendo así las credenciales expuestas en el código o en variables 
+   de entorno.
+
+   **Secretos configurados:**
+   - `db-password`: almacena la contraseña de acceso a la base de datos.
+   - `db-url`: almacena la cadena de conexión completa a la base de datos.
+   Ambos secretos fueron creados con **versionado habilitado**, lo que permite gestionar futuras actualizaciones sin perder trazabilidad.
+
+   **Roles y permisos asignados:**
+   Para restringir el acceso según el principio de **mínimo privilegio**, se configuraron roles específicos:
+
+   - Al equipo de desarrollo se le otorgó el rol `roles/secretmanager.admin`, lo que permite crear, versionar y administrar los secretos.
+   - A la **cuenta de servicio** utilizada por la aplicación se le asignó el rol `roles/secretmanager.secretAccessor`, permitiéndole únicamente **leer 
+   los valores** sin modificarlos.
+
+   Esta separación garantiza que solo las entidades autorizadas puedan acceder o administrar los secretos según su responsabilidad dentro del sistema.
+
+   Además, se simularon **versiones rotadas** de los secretos para representar un esquema de rotación segura cada 90 días, aun si no se implementó la 
+   rotación automática completa por limitaciones del entorno.
+
 ---
 
 ## Conclusiones
