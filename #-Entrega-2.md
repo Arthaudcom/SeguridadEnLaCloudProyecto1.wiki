@@ -38,17 +38,17 @@ Para este segundo proyecto seguimos construyendo sobre lo que ya habíamos hecho
 
 7. **Artifact Registry y Análisis de Vulnerabilidades**
 
-Se subieron manualmente las imágenes Docker del **backend** y **frontend** a **Artifact Registry** (región `northamerica-south1`) usando `Cloud Build` desde Cloud Shell.
+   Se subieron manualmente las imágenes Docker del **backend** y **frontend** a **Artifact Registry** (región `northamerica-south1`) usando `Cloud Build` 
+   desde Cloud Shell.
+   Una vez almacenadas, GCP ejecutó automáticamente el **análisis de vulnerabilidades (Artifact Analysis)** sobre ambas imágenes.
 
-Una vez almacenadas, GCP ejecutó automáticamente el **análisis de vulnerabilidades (Artifact Analysis)** sobre ambas imágenes.
+   - En la imagen del backend se identificó una vulnerabilidad crítica:
+     - **CVE-2023-45853** en `zlib` para Debian 12.
+     - Severidad **CRÍTICA**, con **CVSS 9.8**.
+     - Potencial de ejecución remota sin autenticación.
 
-- En la imagen del backend se identificó una vulnerabilidad crítica:
-  - **CVE-2023-45853** en `zlib` para Debian 12.
-  - Severidad **CRÍTICA**, con **CVSS 9.8**.
-  - Potencial de ejecución remota sin autenticación.
-
-Este hallazgo quedó documentado como parte de la priorización de vulnerabilidades para su remediación futura.  
-Además, el almacenamiento en Artifact Registry permite **versionado y trazabilidad completa** de las imágenes del proyecto.
+   Este hallazgo quedó documentado como parte de la priorización de vulnerabilidades para su remediación futura.  
+   Además, el almacenamiento en Artifact Registry permite **versionado y trazabilidad completa** de las imágenes del proyecto.
 
 ---
 
