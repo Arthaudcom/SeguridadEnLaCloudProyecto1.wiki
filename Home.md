@@ -15,6 +15,6 @@ Bienvenido a la documentación del proyecto desplegado en GCP.
 - 🔹 Orquestación: **Docker + Docker Compose**
 
 # Entrega 2
-- 📐 [Arquitectura]
+- 📐 [Arquitectura](https://github.com/Arthaudcom/SeguridadEnLaCloudProyecto1/wiki/Arquitectura-de-la-soluci%C3%B3n)
 - ⚙️ [Documentación](https://github.com/Arthaudcom/SeguridadEnLaCloudProyecto1/wiki/%23-Entrega-2)
 - 🎥 [Demostración Funcional]
