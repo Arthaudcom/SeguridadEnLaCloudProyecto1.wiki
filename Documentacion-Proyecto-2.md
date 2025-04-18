@@ -99,7 +99,7 @@ Para este segundo proyecto seguimos construyendo sobre lo que ya habíamos hecho
    Además, se simularon **versiones rotadas** de los secretos para representar un esquema de rotación segura cada 90 días, aun si no se implementó la 
    rotación automática completa por limitaciones del entorno.
 
-   **9. Cifrado de Base de Datos**
+**9. Cifrado de Base de Datos**
 
    La base de datos utilizada en la solución ya cuenta con **cifrado en reposo activado por defecto**, ya que está desplegada como una instancia de 
    **Cloud SQL**, la cual utiliza claves administradas por Google (Google-managed encryption keys) para proteger los datos almacenados.
@@ -113,7 +113,7 @@ Para este segundo proyecto seguimos construyendo sobre lo que ya habíamos hecho
    Con estas prácticas, se refuerza la **confidencialidad**, la **integridad** y el **aislamiento** del sistema de almacenamiento de datos.
 
 
-   **10. Estrategia de Backup**
+**10. Estrategia de Backup**
 
    Aunque no se implementó directamente en GCP por lineamientos del proyecto, se diseñó una **estrategia de backup** que prioriza la seguridad y la 
    disponibilidad de los datos.
@@ -126,7 +126,7 @@ Para este segundo proyecto seguimos construyendo sobre lo que ya habíamos hecho
    - Las copias estarían almacenadas con una política de retención y eliminación automática tras X días.
    Esta estrategia permite garantizar la **recuperación ante fallos** sin incurrir en costos innecesarios durante la etapa académica del proyecto.
 
-   **11. Private Google Access**
+**11. Private Google Access**
 
    Para reforzar la seguridad de la infraestructura y evitar el uso de direcciones IP públicas innecesarias, se habilitó **Private Google Access (PGA)** 
    en la subred del VPC utilizado por las instancias del proyecto.
@@ -158,7 +158,7 @@ Para este segundo proyecto seguimos construyendo sobre lo que ya habíamos hecho
    - Se reforzó el aislamiento de la red y se redujo la superficie de ataque potencial, cumpliendo con las recomendaciones de seguridad para entornos 
    cloud en producción.
    
-   **12. Bastion Host y control de acceso SSH**
+**12. Bastion Host y control de acceso SSH**
 
    Para limitar la exposición de las máquinas virtuales del backend, se implementó un esquema de acceso indirecto mediante un **Bastion Host**. Este 
    mecanismo permite conectarse a las VMs internas sin necesidad de exponerlas a Internet, siguiendo las mejores prácticas de seguridad en redes en la 
