@@ -11,7 +11,21 @@ Para este segundo proyecto seguimos construyendo sobre lo que ya habíamos hecho
    Usamos un balanceador de carga HTTP que distribuye el tráfico de forma uniforme (round robin), y configuramos las rutas con una regla predeterminada que apunta al backend service `blog-service`.
 
 2. **Dominio personalizado y HTTPS**  
-   Asociamos nuestro dominio `proyectocloud.site` al balanceador y habilitamos HTTPS. Esto ayudó a reforzar la seguridad en tránsito y le dio un toque más pro a la app.
+
+   Asociamos nuestro dominio `proyectocloud.site` al balanceador y habilitamos HTTPS.
+
+   **Configuración aplicada:**
+   - Se realizó la **verificación del dominio** desde Google Domains, vinculándolo correctamente al proyecto de GCP.
+   - Se configuró un **certificado SSL administrado por Google** desde el menú del balanceador HTTP(S), lo cual permitió habilitar HTTPS sin necesidad de 
+   gestionar certificados manualmente.
+   - En el backend service del balanceador, se habilitó la opción **"HTTPS to Backend"** con redirección automática desde HTTP.
+
+   **Beneficios obtenidos:**
+   - Todo el tráfico entre el cliente y el balanceador está **cifrado mediante TLS**, protegiendo así las credenciales, tokens y datos sensibles.
+   - El uso de un dominio personalizado mejora la **confianza del usuario** y facilita la integración con servicios externos.
+   - Se eliminaron posibles advertencias de seguridad en los navegadores (como “Sitio no seguro”) al implementar correctamente el certificado.
+
+
 
 3. **Cloud CDN activado**  
    Para mejorar el rendimiento, activamos Cloud CDN desde el backend service. Esto permite cachear contenido y sirve los recursos más rápido a los usuarios.
