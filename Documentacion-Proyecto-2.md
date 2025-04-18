@@ -26,17 +26,20 @@ Para este segundo proyecto seguimos construyendo sobre lo que ya habíamos hecho
    - Se eliminaron posibles advertencias de seguridad en los navegadores (como “Sitio no seguro”) al implementar correctamente el certificado.
 
 
-
-3. **Cloud CDN activado**  
-   Para mejorar el rendimiento, activamos Cloud CDN desde el backend service. Esto permite cachear contenido y sirve los recursos más rápido a los usuarios.
-
 4. **Reglas de Firewall configuradas**  
-   Agregamos varias reglas para controlar el tráfico:
 
-   - `allow-health-checks`: Permite las IPs de los health checks de Google.
-   - `allow-lb-to-vms`: Permite que el balanceador se comunique con las instancias.
-   - `deny-external-http-to-vms`: Bloquea accesos directos desde fuera a las VMs.
-   - `allow-http-blog`: Solo permite tráfico en puertos 80 y 8000.
+Agregamos varias reglas para controlar el tráfico y restringir el acceso externo no autorizado:
+
+- `allow-health-checks`: Permite las IPs oficiales de los health checks de Google Cloud.
+- `allow-lb-to-vms`: Permite que el balanceador de carga se comunique con las instancias backend.
+- `deny-external-http-to-vms`: Bloquea accesos directos HTTP/HTTPS desde Internet a las VMs.
+- `allow-http-blog`: Permite tráfico HTTP (puertos 80 y 8000) solo cuando es enviado a través del balanceador.
+- `allow-ssh-bastion`: Autoriza conexiones SSH al Bastion Host desde una IP pública específica (acceso restringido).
+- `allow-ssh-from-bastion`: Permite que el Bastion se conecte a las VMs internas etiquetadas con `ssh-access`.
+- `deny-all`: Como medida adicional, se añadió una regla por defecto con prioridad baja que **bloquea todo el tráfico no expresamente autorizado**.
+
+Con estas reglas, se establece una política de **acceso mínimamente permisivo**, alineada con las buenas prácticas de segmentación y control de tráfico.
+
 
 5. **Cloud Armor**  
 
