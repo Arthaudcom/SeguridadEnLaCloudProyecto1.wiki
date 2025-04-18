@@ -25,12 +25,26 @@ Para este segundo proyecto seguimos construyendo sobre lo que ya habíamos hecho
    - `allow-http-blog`: Solo permite tráfico en puertos 80 y 8000.
 
 5. **Cloud Armor**  
-   Configuramos una política de seguridad llamada `cloudarmor-policy-blog` que tiene varias reglas para prevenir ataques comunes como:
 
-   - Bloquear IPs específicas (por ejemplo `192.0.2.1`)
-   - Prevenir inyecciones SQL con la WAF (Web Application Firewall)
-   - Denegar ciertos `User-Agent` sospechosos (como sqlmap, burp, etc.)
-   - Y una regla por defecto que bloquea todo lo que no haya pasado antes.
+   Se configuró una política de seguridad llamada `cloudarmor-policy-blog`, aplicada al backend expuesto a través del balanceador de carga HTTP(S). Esta 
+   política tiene como objetivo mitigar amenazas comunes identificadas en el marco del OWASP Top 10, así como limitar el acceso únicamente a regiones y 
+   agentes confiables.
+
+   Las reglas definidas incluyen:
+
+   - **Bloqueo de IPs específicas** consideradas maliciosas, como `192.0.2.1`, utilizada comúnmente en pruebas de ataque.
+   - **Prevención de inyecciones SQL (SQLi)** mediante la activación de la WAF preconfigurada `sqli-v33-stable`.
+   - **Protección contra ataques XSS (Cross-Site Scripting)** mediante la WAF `xss-v33-stable`.
+   - **Denegación de acceso a agentes de usuario sospechosos**, tales como herramientas automatizadas o de prueba de penetración (`sqlmap`, `burp`, 
+   `curl`, `wget`, `python-requests`).
+   - **Restricción geográfica del tráfico entrante**, permitiendo únicamente el acceso desde regiones autorizadas como Colombia,Estados Unidos, 
+   México, Francia y bloqueando el resto.
+   
+   Aqui es una prueba con Curl :
+
+![image](https://github.com/user-attachments/assets/e777eac3-9c0c-4945-8813-7accf68b257b)
+![image](https://github.com/user-attachments/assets/c68dac7b-4946-43c5-86a1-62b3d961afea)
+
 
 6. **Cloud Web Security Scanner**  
    Le pasamos un escáner de seguridad a la app (`scan-blog-frontend`) y afortunadamente no encontró vulnerabilidades.  
