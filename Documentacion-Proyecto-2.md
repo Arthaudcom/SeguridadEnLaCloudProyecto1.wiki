@@ -153,6 +153,31 @@ Para este segundo proyecto seguimos construyendo sobre lo que ya habíamos hecho
    - Se habilitó Private Google Access para mantener la funcionalidad sin comprometer la seguridad.
    - Se reforzó el aislamiento de la red y se redujo la superficie de ataque potencial, cumpliendo con las recomendaciones de seguridad para entornos 
    cloud en producción.
+   
+   **12. Bastion Host y control de acceso SSH**
+
+   Para limitar la exposición de las máquinas virtuales del backend, se implementó un esquema de acceso indirecto mediante un **Bastion Host**. Este 
+   mecanismo permite conectarse a las VMs internas sin necesidad de exponerlas a Internet, siguiendo las mejores prácticas de seguridad en redes en la 
+   nube.
+
+   **Configuración aplicada:**
+   - Se creó una instancia con el tag `bastion-host`, ubicada en la misma red (`default`) y zona (`northamerica-south1-a`) que las VMs de la aplicación.
+   - Se asignó una **IP pública fija** únicamente al Bastion Host.
+   - Se definieron dos reglas de firewall:
+     - `allow-ssh-bastion`: permite el acceso SSH al Bastion desde una dirección IP específica (190.130.103.125/32).
+     - `allow-ssh-from-bastion`: permite que el Bastion se conecte por SSH a las VMs etiquetadas con `ssh-access`.
+   - Para habilitar el acceso SSH, se copió manualmente la **clave pública SSH generada en el Bastion** dentro del archivo `~/.ssh/authorized_keys` de 
+   las máquinas virtuales objetivo.
+
+   **Validación realizada:**
+   Se accedió exitosamente al Bastion vía navegador y desde allí se estableció una conexión SSH hacia la VM de la aplicación (`app-vm`), demostrando el 
+   correcto funcionamiento del canal seguro y restringido.
+
+   **Buenas prácticas aplicadas:**
+   - Solo el Bastion tiene IP pública; las otras VMs no están expuestas directamente.
+   - El acceso está restringido por IP y tags de red.
+   - Se utilizaron claves SSH para autenticar los accesos, evitando el uso de contraseñas.
+
 
 
 ---
