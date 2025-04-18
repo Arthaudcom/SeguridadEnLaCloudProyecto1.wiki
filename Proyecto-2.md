@@ -1,4 +1,4 @@
-# Proyecto 2 - Seguridad en la nube
+# Proyecto 2 - Seguridad en Cloud
 
 ## Infraestructura en GCP
 
