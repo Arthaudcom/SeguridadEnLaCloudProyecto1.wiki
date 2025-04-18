@@ -5,13 +5,13 @@ Bienvenido a la documentación del proyecto desplegado en GCP.
 ## 📌 Secciones:
 ### Proyecto 1
 - 📐 [Arquitectura](Arquitectura)
-- ⚙️ [Documentacion](Documentacion_Proyecto_1)
+- ⚙️ [Documentacion](Documentacion Proyecto 1)
 - 🎥 [Demostración Funcional](Demo)
 
 ### Proyecto 2
-- 📐 [Arquitectura](Arquitectura_2)
-- ⚙️ [Documentacion](Documentacion_Proyecto_2)
-- 🎥 [Demostración Funcional](Demo_2)
+- 📐 [Arquitectura](Arquitectura 2)
+- ⚙️ [Documentacion](Documentacion Proyecto 2)
+- 🎥 [Demostración Funcional](Demo 2)
 
 ## 🚀 Estado del Proyecto
 - 🔹 Backend: **FastAPI**
