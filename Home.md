@@ -5,13 +5,13 @@ Bienvenido a la documentación del proyecto desplegado en GCP.
 ## 📌 Secciones:
 ### Proyecto 1
 - 📐 [Arquitectura](Arquitectura)
-- ⚙️ [Documentacion](Documentacion Proyecto 1)
+- ⚙️ [Documentacion](Documentacion_Proyecto_1)
 - 🎥 [Demostración Funcional](Demo)
 
 ### Proyecto 2
-- 📐 [Arquitectura](Arquitectura)
-- ⚙️ [Documentacion](Documentacion)
-- 🎥 [Demostración Funcional](Demo)
+- 📐 [Arquitectura](Arquitectura_2)
+- ⚙️ [Documentacion](Documentacion_Proyecto_2)
+- 🎥 [Demostración Funcional](Demo_2)
 
 ## 🚀 Estado del Proyecto
 - 🔹 Backend: **FastAPI**
@@ -19,8 +19,3 @@ Bienvenido a la documentación del proyecto desplegado en GCP.
 - 🔹 Base de Datos: **PostgreSQL**
 - 🔹 Infraestructura: **GCP (Google Cloud Platform)**
 - 🔹 Orquestación: **Docker + Docker Compose**
-
-# Entrega 2
-- 📐 [Arquitectura](https://github.com/Arthaudcom/SeguridadEnLaCloudProyecto1/wiki/Arquitectura-de-la-soluci%C3%B3n)
-- ⚙️ [Documentación](https://github.com/Arthaudcom/SeguridadEnLaCloudProyecto1/wiki/%23-Entrega-2)
-- 🎥 [Demostración Funcional]
