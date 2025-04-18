@@ -108,25 +108,38 @@ Para este segundo proyecto seguimos construyendo sobre lo que ya habíamos hecho
    - Luego enviar los archivos resultantes a un bucket en **Cloud Storage** con ciclo de vida y cifrado configurado.
    - Las copias estarían almacenadas con una política de retención y eliminación automática tras X días.
    Esta estrategia permite garantizar la **recuperación ante fallos** sin incurrir en costos innecesarios durante la etapa académica del proyecto.
-**11. Private Google Access**
 
-Para reforzar la seguridad de la infraestructura y evitar el uso de direcciones IP públicas innecesarias, se habilitó **Private Google Access (PGA)** en la subred del VPC utilizado por las instancias del proyecto.
+   **11. Private Google Access**
 
-Private Google Access permite que las máquinas virtuales sin dirección IP externa puedan acceder a los servicios de Google Cloud (como Artifact Registry, Cloud SQL, Secret Manager o APIs públicas) utilizando exclusivamente su red interna.
+   Para reforzar la seguridad de la infraestructura y evitar el uso de direcciones IP públicas innecesarias, se habilitó **Private Google Access (PGA)** 
+   en la subred del VPC utilizado por las instancias del proyecto.
 
-**Configuración aplicada:**
-- Se activó **Private Google Access** en el subred principal del proyecto (`default`, región `northamerica-south1`).
-- Las máquinas virtuales que ejecutan el backend (`app-vm`, `app-vm-2`, `app-vm-3`) fueron configuradas **sin dirección IP pública**.
-- La instancia de **Cloud SQL** también fue modificada: **se deshabilitó su dirección IP pública** y se habilitó una **IP privada**, permitiendo la conexión directa desde las VMs internas del proyecto.
-- La aplicación accede a la base de datos únicamente mediante la IP privada, evitando así cualquier exposición externa.
+   Private Google Access permite que las máquinas virtuales sin dirección IP externa puedan acceder a los servicios de Google Cloud (como Artifact 
+   Registry, Cloud SQL, Secret Manager o APIs públicas) utilizando exclusivamente su red interna.
 
-**Validación de conectividad:**
-Se realizó una prueba de conectividad desde una instancia sin IP pública hacia los servicios de Google Cloud. La respuesta obtenida fue un **timeout**, lo cual es coherente considerando que la solicitud fue hecha sin autenticación explícita. Esto confirma que el tráfico no intenta salir por una IP externa y que **Private Google Access está activo**.
+   **Configuración aplicada:**
+   - Se activó **Private Google Access** en el subred principal del proyecto (`default`, región `northamerica-south1`).
+   - Las máquinas virtuales que ejecutan el backend (`app-vm`, `app-vm-2`, `app-vm-3`) fueron configuradas **sin dirección IP pública**.
+   - La instancia de **Cloud SQL** también fue modificada: **se deshabilitó su dirección IP pública** y se habilitó una **IP privada**, permitiendo la 
+   conexión directa desde las VMs internas del proyecto.
+   - La aplicación accede a la base de datos únicamente mediante la IP privada, evitando así cualquier exposición externa.
 
-**Buenas prácticas aplicadas:**
-- Se evitó el uso de direcciones IP públicas tanto en las VMs como en la base de datos.
-- Se habilitó Private Google Access para mantener la funcionalidad sin comprometer la seguridad.
-- Se reforzó el aislamiento de la red y se redujo la superficie de ataque potencial, cumpliendo con las recomendaciones de seguridad para entornos cloud en producción.
+   
+![image](https://github.com/user-attachments/assets/e0ce6684-f52e-4b9f-a3e1-c69c21f94eae)
+![image](https://github.com/user-attachments/assets/889a922a-02c5-4775-a15e-2988b4e85f1b)
+![image](https://github.com/user-attachments/assets/8cea30be-7044-4cbe-8045-c26425d807e9)
+
+
+   **Validación de conectividad:**
+   Se realizó una prueba de conectividad desde una instancia sin IP pública hacia los servicios de Google Cloud. La respuesta obtenida fue un 
+   **timeout**, lo cual es coherente considerando que la solicitud fue hecha sin autenticación explícita. Esto confirma que el tráfico no intenta salir 
+   por una IP externa y que **Private Google Access está activo**.
+
+   **Buenas prácticas aplicadas:**
+   - Se evitó el uso de direcciones IP públicas tanto en las VMs como en la base de datos.
+   - Se habilitó Private Google Access para mantener la funcionalidad sin comprometer la seguridad.
+   - Se reforzó el aislamiento de la red y se redujo la superficie de ataque potencial, cumpliendo con las recomendaciones de seguridad para entornos 
+   cloud en producción.
 
 
 ---
