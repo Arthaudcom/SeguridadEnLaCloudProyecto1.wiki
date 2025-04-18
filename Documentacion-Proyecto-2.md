@@ -229,6 +229,20 @@ Con estas reglas, se establece una política de **acceso mínimamente permisivo*
    - El acceso está restringido por IP y tags de red.
    - Se utilizaron claves SSH para autenticar los accesos, evitando el uso de contraseñas.
 
+13. **Cifrado en tránsito**
+
+Además del cifrado en reposo, también se aseguró el **cifrado en tránsito** de los datos en toda la infraestructura.
+
+**Medidas implementadas:**
+
+- Se habilitó **HTTPS** en el balanceador de carga, utilizando un **certificado SSL administrado por Google**. Esto garantiza que las comunicaciones entre los usuarios y la aplicación estén cifradas mediante TLS.
+- Todo el tráfico entre el **cliente** y el balanceador viaja de forma segura a través de Internet.
+- Los **flujos internos**, entre el balanceador y las máquinas virtuales del backend, también se restringieron mediante reglas de firewall, y las **instancias de aplicación se comunican con la base de datos mediante una IP privada**, evitando así el paso por la red pública.
+- Las **reglas de firewall** impiden cualquier conexión directa desde el exterior, asegurando que solo los canales autorizados y cifrados estén habilitados.
+
+Estas prácticas garantizan la **confidencialidad y la integridad de los datos en tránsito**, tanto hacia el exterior como dentro de la red privada del proyecto.
+
+
 
 
 ---
