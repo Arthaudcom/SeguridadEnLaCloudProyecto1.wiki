@@ -3,6 +3,12 @@
 Bienvenido a la documentación del proyecto desplegado en GCP.
 
 ## 📌 Secciones:
+### Proyecto 1
+- 📐 [Arquitectura](Arquitectura)
+- ⚙️ [Documentacion](Documentacion Proyecto 1)
+- 🎥 [Demostración Funcional](Demo)
+
+### Proyecto 2
 - 📐 [Arquitectura](Arquitectura)
 - ⚙️ [Documentacion](Documentacion)
 - 🎥 [Demostración Funcional](Demo)
