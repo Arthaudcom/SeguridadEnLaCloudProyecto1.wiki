@@ -2,14 +2,8 @@
 
 Este es el diagrama de arquitectura de la solución desplegada en GCP.
 
-## 🌍 Descripción General
-El sistema está desplegado en **Google Cloud Platform (GCP)** con los siguientes componentes:
+## Descripción General
+Este diagrama representa la arquitectura segura y escalable desplegada en Google Cloud Platform. Incluye un balanceador de carga HTTP(S) con Cloud Armor, múltiples instancias backend sin IP pública, acceso seguro mediante Bastion Host, gestión de secretos con Secret Manager, almacenamiento de imágenes en Artifact Registry y análisis de seguridad con Web Security Scanner. Todo el tráfico está cifrado y las buenas prácticas de acceso mínimo y aislamiento de red han sido aplicadas.
 
-- **Frontend:** React con Nginx en Compute Engine.
-- **Backend:** FastAPI en Compute Engine con Docker.
-- **Base de Datos:** PostgreSQL en Cloud SQL.
-- **Orquestación:** Docker Compose.
-- **Balanceo de carga**: Round Robin.
-
-## 🏗️ Diagrama
-![Imagen de WhatsApp 2025-04-17 a las 17 16 12_28ba7cd6](https://github.com/user-attachments/assets/e89b49b1-31b4-474c-8438-813bc23cc5b5)
+## Diagrama
+![TLJ1RXit4BtpAmO-oK3K2dO363uKbfN6Df2qgjUn2pGzp9AZDMikHo6vSfAYrtv0_o0Vq5DklUfF-YKTBkMDvC2NNV9nE6_cpN1EOiAGkjQfU6Vz4WEs44Wdz8q](https://github.com/user-attachments/assets/f07cf430-8b9d-4777-ac35-1597e7f9a340)
