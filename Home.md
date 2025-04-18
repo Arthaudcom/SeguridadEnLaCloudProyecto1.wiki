@@ -5,11 +5,11 @@ Bienvenido a la documentación del proyecto desplegado en GCP.
 ## 📌 Secciones:
 ### Proyecto 1
 - 📐 [Arquitectura](Arquitectura)
-- ⚙️ [Documentacion]("Documentacion Proyecto 1")
+- ⚙️ [Documentacion](https://github.com/Arthaudcom/SeguridadEnLaCloudProyecto1/wiki/Documentacion-Proyecto-1)
 - 🎥 [Demostración Funcional](Demo)
 
 ### Proyecto 2
-- 📐 [Arquitectura]("Arquitectura 2")
+- 📐 [Arquitectura](Arquitectura-2)
 - ⚙️ [Documentacion]("Documentacion Proyecto 2")
 - 🎥 [Demostración Funcional]("Demo 2")
 
