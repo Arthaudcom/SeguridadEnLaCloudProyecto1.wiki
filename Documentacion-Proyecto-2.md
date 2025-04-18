@@ -126,7 +126,7 @@ Para este segundo proyecto seguimos construyendo sobre lo que ya habíamos hecho
 
    
 ![image](https://github.com/user-attachments/assets/e0ce6684-f52e-4b9f-a3e1-c69c21f94eae)
-![image](https://github.com/user-attachments/assets/889a922a-02c5-4775-a15e-2988b4e85f1b)
+![image](https://github.com/user-attachments/assets/542f7065-0dc1-4c3c-9bcf-a6814479a0fd)
 ![image](https://github.com/user-attachments/assets/8cea30be-7044-4cbe-8045-c26425d807e9)
 
 
