@@ -4,7 +4,7 @@
 
 Para este segundo proyecto seguimos construyendo sobre lo que ya habíamos hecho en el Proyecto 1, pero esta vez lo llevamos más allá, metiéndole balanceo de carga, dominio personalizado con HTTPS y más capas de seguridad.
 
-### ¿Qué hicimos diferente?
+### Principales diferencias con el Proyecto 1
 
 1. **Balanceador de carga HTTP (con round robin)**  
    Creamos tres instancias (`app-vm`, `app-vm-2`, `app-vm-3`) en la zona `northamerica-south1-a` y desplegamos en todas la misma app que ya habíamos trabajado (FastAPI + React).  
