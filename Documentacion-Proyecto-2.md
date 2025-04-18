@@ -46,9 +46,22 @@ Para este segundo proyecto seguimos construyendo sobre lo que ya habíamos hecho
 ![image](https://github.com/user-attachments/assets/c68dac7b-4946-43c5-86a1-62b3d961afea)
 
 
-6. **Cloud Web Security Scanner**  
-   Le pasamos un escáner de seguridad a la app (`scan-blog-frontend`) y afortunadamente no encontró vulnerabilidades.  
-   Se rastrearon 4 URLs en poco más de 2 minutos, y quedó programado para futuros análisis también.
+**6. Cloud Web Security Scanner**
+
+   Se ejecutó un análisis automático con **Cloud Web Security Scanner** sobre la aplicación (`scan-blog-frontend`), configurando autenticación para 
+   acceder 
+   a las rutas protegidas. Se utilizó el formulario de login con credenciales válidas (`test@test.com`), lo que permitió escanear páginas internas de la 
+   app.
+
+   **Resultados:**
+   - 11 URLs rastreadas en 2 minutos y 38 segundos.
+   - **0 vulnerabilidades** encontradas.
+
+   Con esta configuración, se validó que tanto las páginas públicas como las protegidas no presentan fallos de seguridad detectables por el escáner.
+![image](https://github.com/user-attachments/assets/fd46b578-95b8-4c13-8b01-facdbd51df8b)
+![image](https://github.com/user-attachments/assets/963b066f-c931-49fd-934c-8fb3ddc97e17)
+
+
 
 7. **Artifact Registry y Análisis de Vulnerabilidades**
 
