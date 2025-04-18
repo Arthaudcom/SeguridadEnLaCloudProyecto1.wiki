@@ -79,25 +79,55 @@ Para este segundo proyecto seguimos construyendo sobre lo que ya habíamos hecho
 
 8. **Google Secret Manager e IAM**
 
-   Se utilizó **Secret Manager** para almacenar información sensible del proyecto, protegiendo así las credenciales expuestas en el código o en variables 
-   de entorno.
+**8. Google Secret Manager e IAM**
+
+   Se utilizó **Secret Manager** para almacenar información sensible del proyecto, evitando así que las credenciales estén embebidas directamente en el 
+   código fuente o en archivos `.env`.
 
    **Secretos configurados:**
    - `db-password`: almacena la contraseña de acceso a la base de datos.
    - `db-url`: almacena la cadena de conexión completa a la base de datos.
-   Ambos secretos fueron creados con **versionado habilitado**, lo que permite gestionar futuras actualizaciones sin perder trazabilidad.
+
+   Ambos secretos fueron creados con **versionado habilitado**, lo que permite gestionar futuras actualizaciones sin perder trazabilidad ni comprometer 
+   la 
+   seguridad.
 
    **Roles y permisos asignados:**
-   Para restringir el acceso según el principio de **mínimo privilegio**, se configuraron roles específicos:
+   Para aplicar el principio de **mínimo privilegio**, se asignaron roles diferenciados:
 
-   - Al equipo de desarrollo se le otorgó el rol `roles/secretmanager.admin`, lo que permite crear, versionar y administrar los secretos.
-   - A la **cuenta de servicio** utilizada por la aplicación se le asignó el rol `roles/secretmanager.secretAccessor`, permitiéndole únicamente **leer 
-   los valores** sin modificarlos.
+   - Al equipo de desarrollo se le otorgó el rol `roles/secretmanager.admin`, permitiendo crear, modificar y administrar los secretos.
+   - A la **cuenta de servicio de la aplicación** (`backend-service-account`) se le asignaron los siguientes roles :
+     - `roles/secretmanager.secretAccessor` para acceder a los secretos desde la VM.
+     - `roles/cloudsql.client` para conectarse a la base de datos.
+     - `roles/logging.logWriter` y `roles/storage.objectViewer` para integración con los registros y objetos relevantes.
 
-   Esta separación garantiza que solo las entidades autorizadas puedan acceder o administrar los secretos según su responsabilidad dentro del sistema.
+   - Adicionalmente, la **cuenta de servicio interna de Cloud SQL** (`cloudsql-service-account`) dispone de los roles `Cloud SQL Client` y `Cloud SQL 
+   Editor`, necesarios para la gestión de la base de datos y su operación dentro del entorno GCP.
 
-   Además, se simularon **versiones rotadas** de los secretos para representar un esquema de rotación segura cada 90 días, aun si no se implementó la 
-   rotación automática completa por limitaciones del entorno.
+   **Integración con las VMs:**
+   Los secretos fueron recuperados desde la propia VM durante el arranque (startup script), utilizando el contexto de autenticación del servicio. De este 
+   modo, las variables sensibles (`DATABASE_URL`, `DB_PASSWORD`) fueron **inyectadas dinámicamente en tiempo de ejecución**, sin dejar rastros en 
+   archivos 
+   persistentes o imágenes Docker.
+
+   **Rotación de claves:**
+   Aunque no se implementó la rotación automática por limitaciones del entorno, se simuló una política de rotación de secretos mediante la creación 
+   manual 
+   de nuevas versiones en Secret Manager.
+
+   Para ello:
+
+   - Se creó una **nueva versión del secreto `db-password`** simulando un cambio de contraseña por motivos de seguridad (p. ej., cada 90 días).
+   - Se configuró el backend para **leer siempre la versión más reciente (`latest`)** del secreto, evitando así tener que actualizar manualmente la 
+   aplicación en cada rotación.
+   - En un entorno real, este proceso podría automatizarse mediante un **Cloud Scheduler** que invoca periódicamente una **Cloud Function** encargada de:
+     - Generar una nueva contraseña segura.
+     - Crear una nueva versión del secreto.
+     - Aplicar el nuevo secreto a los servicios que lo utilizan.
+     - Notificar al equipo de seguridad o registrar el evento.
+
+   Este esquema permite mantener un ciclo de rotación regular sin afectar la disponibilidad ni requerir cambios manuales frecuentes.
+
 
 9. **Cifrado de Base de Datos**
 
