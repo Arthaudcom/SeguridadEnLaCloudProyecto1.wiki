@@ -99,7 +99,7 @@ Para este segundo proyecto seguimos construyendo sobre lo que ya habíamos hecho
    Además, se simularon **versiones rotadas** de los secretos para representar un esquema de rotación segura cada 90 días, aun si no se implementó la 
    rotación automática completa por limitaciones del entorno.
 
-9. **Cifrado de Base de Datos**
+   **9. Cifrado de Base de Datos**
 
    La base de datos utilizada en la solución ya cuenta con **cifrado en reposo activado por defecto**, ya que está desplegada como una instancia de 
    **Cloud SQL**, la cual utiliza claves administradas por Google (Google-managed encryption keys) para proteger los datos almacenados.
@@ -107,7 +107,11 @@ Para este segundo proyecto seguimos construyendo sobre lo que ya habíamos hecho
    **Buenas prácticas aplicadas:**
    - Las credenciales de acceso no están embebidas en el código fuente, sino que se obtienen a través de **Secret Manager**.
    - Se evitaron conexiones desde IP públicas, usando reglas de firewall para limitar el tráfico de entrada.
-   Con estas prácticas, se refuerza la confidencialidad y la integridad del sistema de almacenamiento de datos.
+   - Además, la instancia de Cloud SQL fue configurada para ser **accesible únicamente mediante IP privada**, lo cual refuerza la confidencialidad y el 
+   aislamiento de la base de datos frente a accesos externos.
+
+   Con estas prácticas, se refuerza la **confidencialidad**, la **integridad** y el **aislamiento** del sistema de almacenamiento de datos.
+
 
    **10. Estrategia de Backup**
 
